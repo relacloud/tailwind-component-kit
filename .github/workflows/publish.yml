@@ -51,5 +51,5 @@ jobs:
       - name: Preview package contents
         run: npm pack --dry-run
 
-      - name: Publish to npm with trusted publishing
-        run: npm publish --access public --provenance
+      - name: Stage release on npm with trusted publishing
+        run: npm stage publish
