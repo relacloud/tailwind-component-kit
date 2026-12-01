@@ -3,7 +3,7 @@
   "schemaVersion": "2",
   "id": "@designos/tailwind-kit",
   "name": "DesignOS Tailwind Component Kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-neutral Tailwind component sources and manifests for DesignOS examples.",
   "license": "MIT",
   "compilerProject": "designos.project.json",
