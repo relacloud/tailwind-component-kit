@@ -52,4 +52,6 @@ jobs:
         run: npm pack --dry-run
 
       - name: Stage release on npm with trusted publishing
+        env:
+          NODE_AUTH_TOKEN: ''
         run: npm stage publish
