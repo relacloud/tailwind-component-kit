@@ -1,0 +1,36 @@
+name: Kit contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Checkout the version-two validator source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: relacloud/design-os
+          ref: 12706e3aaaa3f2027c9972a1642008d308508f45
+          path: .designos-validator
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 9.15.5
+      - name: Install validator dependencies
+        working-directory: .designos-validator
+        run: pnpm install --frozen-lockfile
+      - name: Build the version-two validator
+        working-directory: .designos-validator
+        run: pnpm --filter @designos/compiler-cli... build
+      - name: Validate the kit contract
+        run: node .designos-validator/packages/compiler-cli/dist/cli.js kit validate --root .
