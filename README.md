@@ -35,6 +35,12 @@ pnpm --filter tailwind-designos compile:blade
 
 The compiler writes to `packages/tailwind-kit/dist/designos/<target>/`. Copy the selected output into the corresponding runtime example's documented generated-artifact directory. The runtime examples do not import kit source or run the compiler during their own builds.
 
-## Package status
+## Install as an npm dependency
 
-The package is named `@designos/tailwind-kit` in its manifest and is intentionally marked private. It is a public source repository for reference and collaboration, but it is not published to npm.
+The source kit is distributed as `@designos/tailwind-kit`:
+
+```bash
+npm install @designos/tailwind-kit
+```
+
+The package includes the framework-neutral `.lite.tsx` sources, component manifests, design and kit manifests, registry source, and Tailwind runtime CSS. It does not include framework-specific compiled output; consumers should compile the sources for their chosen runtime with DesignOS.

@@ -1,0 +1,55 @@
+name: Publish package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out kit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.x'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Set up npm for trusted publishing
+        run: npm install --global npm@11.21.2
+
+      - name: Check out the version-two validator source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: relacloud/design-os
+          ref: 12706e3aaaa3f2027c9972a1642008d308508f45
+          path: .designos-validator
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 9.15.5
+
+      - name: Install validator dependencies
+        working-directory: .designos-validator
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the version-two validator
+        working-directory: .designos-validator
+        run: pnpm --filter @designos/compiler-cli... build
+
+      - name: Validate the kit contract
+        run: node .designos-validator/packages/compiler-cli/dist/cli.js kit validate --root .
+
+      - name: Preview package contents
+        run: npm pack --dry-run
+
+      - name: Publish to npm with trusted publishing
+        run: npm publish --access public --provenance

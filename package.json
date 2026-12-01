@@ -1,10 +1,22 @@
 {
   "name": "@designos/tailwind-kit",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Framework-neutral Tailwind components and manifests for DesignOS.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relacloud/tailwind-component-kit.git"
+  },
+  "homepage": "https://github.com/relacloud/tailwind-component-kit#readme",
+  "bugs": {
+    "url": "https://github.com/relacloud/tailwind-component-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": ["designos", "tailwind", "mitosis", "component-kit"],
   "files": [
     "designos.kit.json",
     "designos.design.json",
