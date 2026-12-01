@@ -21,8 +21,9 @@ To work with the full example workspace, clone it with the kit submodule:
 git clone --recurse-submodules https://github.com/relacloud/designos-tailwind-example.git
 cd designos-tailwind-example
 pnpm install
-pnpm kit:validate
 ```
+
+The standalone kit's **Kit contract** GitHub Actions workflow validates the kit on pushes and pull requests.
 
 Compile target artifacts from the example workspace:
 
