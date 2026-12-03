@@ -36,4 +36,4 @@ The [DesignOS Tailwind Examples](https://github.com/relacloud/designos-tailwind-
 
 ## Building your own kit?
 
-See the [DesignOS component-kit guide](https://github.com/relacloud/design-os/blob/main/docs/specifications/component-kits.md) for how to build a kit for your UI library.
+Follow the [Build a DesignOS component kit guide](https://github.com/relacloud/design-os/blob/main/docs/guides/building-a-component-kit.md) for the step-by-step workflow. See the [component-kit specification](https://github.com/relacloud/design-os/blob/main/docs/specifications/component-kits.md) for the complete packaging contract.
