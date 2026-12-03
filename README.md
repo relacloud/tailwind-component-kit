@@ -12,7 +12,7 @@ npm install @designos/tailwind-kit
 
 ## Compilation
 
-Install the compiler CLI as a development dependency:
+Install the compiler CLI:
 
 ```bash
 npm install --save-dev @designos/compiler-cli
@@ -28,7 +28,7 @@ Replace `react` with `vue`, `svelte`, or `blade` as needed. Output is written to
 
 ## Usage
 
-Copy the generated target folder into your application and use its components and stylesheet.
+Copy the generated target framework files into your application. Integrate with the corresponding target framework DesignOS renderer and page document data to render the pages.
 
 ## Example App
 
